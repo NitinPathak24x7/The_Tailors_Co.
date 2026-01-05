@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Login | The Tailors Co</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <img src="assets/logo.png" class="logo">
+</header>
+
+<section class="hero">
+  <h1 data-en="Login to The Tailors Co" data-hi="द टेलर्स को में लॉगिन करें">
+    Login to The Tailors Co
+  </h1>
+
+  <div class="auth-box">
+    <select id="role">
+      <option value="customer">Login as Customer</option>
+      <option value="tailor">Login as Tailor</option>
+    </select>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p>
+      New here?
+      <a href="signup.html">Create an account</a>
+    </p>
+  </div>
+</section>
+
+<script>
+async function login() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const role = document.getElementById("role").value;
+
+  const res = await fetch("http://localhost:5000/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password, role })
+  });
+
+  const data = await res.json();
+
+  if (res.ok) {
+    alert("Login successful!");
+    window.location.href = "index.html";
+  } else {
+    alert(data.error);
+  }
+}
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Signup | The Tailors Co</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <img src="assets/logo.png" class="logo">
+</header>
+
+<section class="hero">
+  <h1 data-en="Join The Tailors Co" data-hi="द टेलर्स को से जुड़ें">
+    Join The Tailors Co
+  </h1>
+
+  <div class="auth-box">
+    <input type="text" id="name" placeholder="Full Name">
+
+    <select id="role">
+      <option value="customer">Signup as Customer</option>
+      <option value="tailor">Signup as Tailor</option>
+    </select>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="signup()">Create Account</button>
+
+    <p>
+      Already have an account?
+      <a href="login.html">Login</a>
+    </p>
+  </div>
+</section>
+
+<script>
+async function signup() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const role = document.getElementById("role").value;
+
+  const res = await fetch("http://localhost:5000/api/auth/signup", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password, role })
+  });
+
+  const data = await res.json();
+
+  if (res.ok) {
+    alert("Signup successful! Please login.");
+    window.location.href = "login.html";
+  } else {
+    alert("Signup failed");
+  }
+}
+</script>
+
+</body>
+</html>
+
